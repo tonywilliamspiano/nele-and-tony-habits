@@ -15,6 +15,7 @@ join (values
     ('Tony', 10, 'Calories',                      '🍽️', 2500, null,          'day',  100, 'kcal'),
     ('Tony', 11, 'Actual workouts',               '🏋️', 3,    null,          'week', 1,   null),
     ('Tony', 12, 'Send Nele a selfie',            '🤳', 1,    1,             'day',  1,   null),
+    ('Tony', 13, 'Productive pomodoros',          '🍅', 60,   null,          'week', 1,   'pomodoros'),
     ('Nele',  1, 'Glasses of Water',              '💧', 5,    3,             'day',  1,   'glasses'),
     ('Nele',  2, 'Skin care routine',             '🧴', 2,    1,             'day',  1,   null),
     ('Nele',  3, 'Eat breakfast before 12',       '🥣', 1,    1,             'day',  1,   null),

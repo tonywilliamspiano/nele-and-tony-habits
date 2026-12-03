@@ -229,7 +229,9 @@ export default function Garden({ me, signOut }: { me: string; signOut: () => voi
   const team = teamStreak(log, garden.habits, people.map((p) => p.id), day)
 
   const totalOf = (h: Habit) => (h.period === 'week' ? weekTotal(log, h.id, day) : totalOn(log, h.id, day))
-  const paceOf = (h: Habit) => (h.period === 'week' && !isDone(h, totalOf(h)) ? weekPace(h.target, totalOf(h), day) : null)
+  // weekPace assumes one session a day, which is meaningless for counter habits like 60 pomodoros a week.
+  const paceOf = (h: Habit) =>
+    h.period === 'week' && !usesCounter(h) && !isDone(h, totalOf(h)) ? weekPace(h.target, totalOf(h), day) : null
   const card = (h: Plot) => (
     <PlotCard
       key={h.id}
